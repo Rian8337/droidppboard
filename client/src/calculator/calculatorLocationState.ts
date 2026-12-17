@@ -1,4 +1,4 @@
-import type { CalculatorFormValues } from "./calculatorForm";
+import type { CalculatorFormValues } from "./calculatorFormValues";
 import { isToolVariantName, type ToolVariantName } from "./toolVariants";
 
 /**

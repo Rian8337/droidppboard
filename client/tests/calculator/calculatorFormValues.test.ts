@@ -2,7 +2,7 @@ import {
     buildCalculationFormData,
     emptyFormValues,
     getFormValuesFromResult,
-} from "../../src/calculator/calculatorForm";
+} from "../../src/calculator/calculatorFormValues";
 import { droidCalculation } from "../mocks/fixtures";
 
 describe("buildCalculationFormData", () => {

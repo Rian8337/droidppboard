@@ -2,7 +2,7 @@ import { useId, type FormEvent, type ReactNode } from "react";
 import { Button } from "../components/Button";
 import { TextField } from "../components/TextField";
 import { ModPicker } from "../mods/ModPicker";
-import type { CalculatorFormValues, numericFieldNames } from "./calculatorForm";
+import type { CalculatorFormValues, numericFieldNames } from "./calculatorFormValues";
 import styles from "./CalculatorForm.module.css";
 
 export interface CalculatorFormProps {

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import type { CalculationResponse } from "app-structures";
 import { http, HttpResponse } from "msw";
 import { useLogout } from "../../src/api/auth";
-import { emptyFormValues } from "../../src/calculator/calculatorForm";
+import { emptyFormValues } from "../../src/calculator/calculatorFormValues";
 import { useBreakpoint } from "../../src/hooks/useBreakpoint";
 import { BeatmapCalculatorPage } from "../../src/pages/BeatmapCalculatorPage";
 import { droidCalculation, osuCalculation, plainMe } from "../mocks/fixtures";

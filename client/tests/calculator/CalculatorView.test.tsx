@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { toBlob, toPng } from "html-to-image";
 import { http, HttpResponse } from "msw";
 import { CalculatorView } from "../../src/calculator/CalculatorView";
-import { emptyFormValues } from "../../src/calculator/calculatorForm";
+import { emptyFormValues } from "../../src/calculator/calculatorFormValues";
 import { useBreakpoint } from "../../src/hooks/useBreakpoint";
 import { CalculatorTab } from "../../src/variant/CalculatorTab";
 import { droidCalculation, droidRebalance } from "../mocks/fixtures";

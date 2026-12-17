@@ -5,7 +5,10 @@ import {
     type UseQueryResult,
 } from "@tanstack/react-query";
 import type { CalculationScope, CalculationSnapshot } from "app-structures";
-import { buildSnapshotFormData, type SubmittedCalculation } from "../calculator/calculatorForm";
+import {
+    buildSnapshotFormData,
+    type SubmittedCalculation,
+} from "../calculator/calculatorFormValues";
 import { requestJson, type ApiError } from "./http";
 import { queryKeys } from "./queryKeys";
 

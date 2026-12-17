@@ -6,7 +6,7 @@ import { formatApiError } from "../api/http";
 import { Button } from "../components/Button";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { TextField } from "../components/TextField";
-import { emptyFormValues, type CalculatorFormValues } from "./calculatorForm";
+import { emptyFormValues, type CalculatorFormValues } from "./calculatorFormValues";
 import { isDroidVariant } from "./toolVariants";
 import styles from "./MyScoreForm.module.css";
 

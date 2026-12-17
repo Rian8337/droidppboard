@@ -16,7 +16,7 @@ import {
     isFormEmpty,
     type CalculatorFormValues,
     type SubmittedCalculation,
-} from "./calculatorForm";
+} from "./calculatorFormValues";
 import { ExportImageMenu } from "./ExportImageMenu";
 import { RawResponseDialog } from "./RawResponseDialog";
 import { ResultPanel } from "./ResultPanel";

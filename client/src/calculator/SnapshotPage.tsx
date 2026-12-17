@@ -10,7 +10,7 @@ import { NotFoundPage } from "../pages/NotFoundPage";
 import { beatmapCalculatorPath, defaultVariant, getVariantPath } from "../routing/paths";
 import { formatUtcTime } from "../utils/formatUtcTime";
 import { getVariantTitle } from "../variant/getVariantTitle";
-import { canLoadFromResult, getFormValuesFromResult } from "./calculatorForm";
+import { canLoadFromResult, getFormValuesFromResult } from "./calculatorFormValues";
 import { ResultPanel } from "./ResultPanel";
 import { getToolVariantLabel } from "./toolVariants";
 import styles from "./SnapshotPage.module.css";

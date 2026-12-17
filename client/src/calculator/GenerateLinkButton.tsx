@@ -10,7 +10,7 @@ import { CopyButton } from "../components/CopyButton";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { getSnapshotPath } from "../routing/paths";
 import { formatUtcTime } from "../utils/formatUtcTime";
-import type { SubmittedCalculation } from "./calculatorForm";
+import type { SubmittedCalculation } from "./calculatorFormValues";
 import styles from "./GenerateLinkButton.module.css";
 
 export interface GenerateLinkButtonProps {
