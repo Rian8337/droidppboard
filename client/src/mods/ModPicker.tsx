@@ -6,6 +6,7 @@ import {
     type SerializedMod,
 } from "@rian8337/osu-base";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { loadMods } from "../utils/loadMods";
 import {
     deselectMod,
     getSelectableDroidMods,
@@ -71,7 +72,7 @@ export function ModPicker({ mods, onChange, hasSettings = true }: ModPickerProps
         [visibleMods, favorites],
     );
     const groups = useMemo(() => groupModsByCategory(visibleMods), [visibleMods]);
-    const selected = useMemo(() => [...ModUtil.deserializeMods(mods).values()], [mods]);
+    const selected = useMemo(() => [...loadMods(mods).values()], [mods]);
     const selectedAcronyms = useMemo(() => new Set(selected.map((mod) => mod.acronym)), [selected]);
 
     function closePanel() {

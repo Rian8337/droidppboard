@@ -1,10 +1,11 @@
 import { ModMultiplierSampleEntry, TopPrototypePPEntry } from "app-structures";
 import { Request, RequestHandler, Response } from "express";
 import rateLimit from "express-rate-limit";
-import { ModMap, ModUtil, OsuAPIResponse } from "@rian8337/osu-base";
+import { ModMap, OsuAPIResponse } from "@rian8337/osu-base";
 import { join } from "path";
 import { ReadStream } from "fs";
 import { DatabaseManager } from "../database/managers/DatabaseManager";
+import { loadMods } from "./loadMods";
 
 /**
  * Comparisons used for searching whitelisted beatmaps.
@@ -191,9 +192,7 @@ export abstract class Util {
                             .get(player.reworkType)!
                             .push(topEntry);
 
-                        const convertedMods = ModUtil.deserializeMods(
-                            topEntry.mods,
-                        );
+                        const convertedMods = loadMods(topEntry.mods);
 
                         let entries = this.getTopPrototypePP(
                             player.reworkType,

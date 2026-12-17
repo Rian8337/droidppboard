@@ -16,6 +16,7 @@ import {
 } from "app-structures";
 import { createHash } from "crypto";
 import { BrokerClient } from "../clients/BrokerClient";
+import { loadMods } from "../utils/loadMods";
 import { getBaselineVariant } from "./calculatorVariants";
 
 export interface CalculationInput {
@@ -63,8 +64,8 @@ function splitOsuMods(mods: readonly SerializedMod[]): {
     const ignored: string[] = [];
 
     for (const mod of mods) {
-        // Mods that are not known are left out when deserializing.
-        const [instance] = ModUtil.deserializeMods([mod]).values();
+        // Mods that are not valid are left out when loading, so they are listed as ignored.
+        const [instance] = loadMods([mod]).values();
 
         if (instance?.isApplicableToOsu()) {
             applicable.push(mod);
@@ -158,7 +159,7 @@ export function buildCalculationResponse(
     ModUtil.applyModsToBeatmapDifficulty(
         difficulty,
         input.mode,
-        ModUtil.deserializeMods(input.mods),
+        loadMods(input.mods),
         true,
     );
 

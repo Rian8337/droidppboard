@@ -14,6 +14,7 @@ import {
 import { OsuDroidAccounts } from "../auth/OsuDroidAccounts";
 import { BrokerClient } from "../clients/BrokerClient";
 import { DatabaseManager } from "../database/managers/DatabaseManager";
+import { loadMods } from "../utils/loadMods";
 import { getBeatmapByHash } from "./BeatmapService";
 import { getTopScores, TopScore } from "./OfficialScores";
 import {
@@ -425,7 +426,7 @@ async function createEntry(
     ModUtil.applyModsToBeatmapDifficulty(
         beatmapDifficulty,
         Modes.Droid,
-        ModUtil.deserializeMods(values.mods),
+        loadMods(values.mods),
         true,
     );
 

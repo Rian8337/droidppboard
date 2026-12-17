@@ -110,7 +110,7 @@ describe("ScoreTable", () => {
             buildScore({
                 hash: "a",
                 title: "Alpha Song",
-                mods: [{ acronym: "HD" }, { acronym: "DT", settings: { speedChange: 1.3 } }],
+                mods: [{ acronym: "HD" }, { acronym: "DT" }],
             }),
             buildScore({ hash: "b", title: "Bravo Tune", mods: [{ acronym: "HD" }] }),
             buildScore({ hash: "c", title: "Charlie Jam", mods: [] }),

@@ -1,4 +1,5 @@
 import { ModUtil, type Mod, type SerializedMod } from "@rian8337/osu-base";
+import { loadMods } from "./loadMods";
 
 /**
  * Lists mods in the game's order, separated by commas, such as "HD, DT" or "CS (1.25x), RV6". A
@@ -8,7 +9,7 @@ import { ModUtil, type Mod, type SerializedMod } from "@rian8337/osu-base";
  * @returns The mods, or "NM" for none.
  */
 export function formatMods(mods: readonly SerializedMod[]): string {
-    const modMap = ModUtil.deserializeMods(mods);
+    const modMap = loadMods(mods);
     const texts: string[] = [];
 
     for (const modType of ModUtil.allMods.values()) {

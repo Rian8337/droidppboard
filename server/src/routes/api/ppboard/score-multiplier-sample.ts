@@ -14,6 +14,7 @@ import { RowDataPacket } from "mysql2/promise";
 import { officialDb } from "../../../database/official";
 import { DroidLegacyScoreMultiplierCalculator } from "../../../scoring/DroidLegacyScoreMultiplierCalculator";
 import { DroidScoreMultiplierCalculator } from "../../../scoring/DroidScoreMultiplierCalculator";
+import { loadMods } from "../../../utils/loadMods";
 import { Util } from "../../../utils/Util";
 
 const rankedMods = [
@@ -131,7 +132,7 @@ router.get<
 
         scores = rows
             .map<ModMultiplierSampleEntry>((row) => {
-                const mods = ModUtil.deserializeMods(row.mods ?? "[]");
+                const mods = loadMods(row.mods ?? "[]");
 
                 // Exclude RV6 since it's pointless
                 mods.delete(ModReplayV6);

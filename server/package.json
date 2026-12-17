@@ -10,15 +10,15 @@
     "test": "vitest run --no-file-parallelism --maxWorkers=1"
   },
   "engines": {
-    "node": ">=18.x"
+    "node": ">=22"
   },
   "keywords": [],
   "author": "Rian8337",
   "license": "MIT",
   "dependencies": {
-    "@rian8337/osu-base": "4.0.0-beta.102",
-    "@rian8337/osu-difficulty-calculator": "4.0.0-beta.102",
-    "@rian8337/osu-rebalance-difficulty-calculator": "4.0.0-beta.102",
+    "@rian8337/osu-base": "4.0.0-beta.106",
+    "@rian8337/osu-difficulty-calculator": "4.0.0-beta.106",
+    "@rian8337/osu-rebalance-difficulty-calculator": "4.0.0-beta.106",
     "app-structures": "file:../modules/app-structures",
     "cookie-parser": "1.4.7",
     "cors": "^2.8.6",

@@ -191,8 +191,8 @@ importers:
         specifier: ^3.5.0
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
       '@rian8337/osu-base':
-        specifier: 4.0.0-beta.102
-        version: 4.0.0-beta.102
+        specifier: 4.0.0-beta.106
+        version: 4.0.0-beta.106
       '@tanstack/react-query':
         specifier: ^5.104.3
         version: 5.104.3(react@19.3.1)
@@ -298,14 +298,14 @@ importers:
   server:
     dependencies:
       '@rian8337/osu-base':
-        specifier: 4.0.0-beta.102
-        version: 4.0.0-beta.102
+        specifier: 4.0.0-beta.106
+        version: 4.0.0-beta.106
       '@rian8337/osu-difficulty-calculator':
-        specifier: 4.0.0-beta.102
-        version: 4.0.0-beta.102
+        specifier: 4.0.0-beta.106
+        version: 4.0.0-beta.106
       '@rian8337/osu-rebalance-difficulty-calculator':
-        specifier: 4.0.0-beta.102
-        version: 4.0.0-beta.102
+        specifier: 4.0.0-beta.106
+        version: 4.0.0-beta.106
       app-structures:
         specifier: file:../modules/app-structures
         version: link:../modules/app-structures
@@ -1119,13 +1119,17 @@ packages:
     resolution: {integrity: sha512-qHcGmW1gJnw/+QFQpGKgZYGBTInEY8p4OJ9SbH8CtP2nAffSJRp8EXOlpIDAd26w9zAuFW0EN+qPLkPrQp8Isg==}
     engines: {node: '>=18'}
 
-  '@rian8337/osu-difficulty-calculator@4.0.0-beta.102':
-    resolution: {integrity: sha512-lsKOVE2/pWdHvAHBkY/jqilkzRQz8wklWAnCY88ya6q+k2hns7rvxo2RshP1dKl51NilqYmib/NgJnWCnaagnA==}
-    engines: {node: '>=18'}
+  '@rian8337/osu-base@4.0.0-beta.106':
+    resolution: {integrity: sha512-N4Bhk0SNpEFSY8JFLpanuOCFo9FEp5enDZ4PueW0g6W9T98ziOQBYP0qVENdfClpgFZMPOWrCLjxtjdDkqJBoA==}
+    engines: {node: '>=22'}
 
-  '@rian8337/osu-rebalance-difficulty-calculator@4.0.0-beta.102':
-    resolution: {integrity: sha512-jcqnOPUWIKIGYaqEsXVYfROgrUGgVZ+/9K3sj0wGtBB5XyNtIfTdgdVhhfIAhRjtvKHHO1k4/8wogemlmSJ7Fg==}
-    engines: {node: '>=18'}
+  '@rian8337/osu-difficulty-calculator@4.0.0-beta.106':
+    resolution: {integrity: sha512-UtFcmHzO9Bs9JS0+xuNhbtvKQQfg4ZOta0F2L+QibAHkCC5xnU9bXWjFkF5CfHkpdZKC/ZTGBL0x4g5d/wOPNA==}
+    engines: {node: '>=22'}
+
+  '@rian8337/osu-rebalance-difficulty-calculator@4.0.0-beta.106':
+    resolution: {integrity: sha512-i8E0YKdw8oT1siJfGt6Rv2t3Oj/RiV5lqykcgCuGAmNgxWPHpfeLuKmK3W8Yi7shs+aVgQ1AyOIY4PAM8QM2Uw==}
+    engines: {node: '>=22'}
 
   '@rolldown/binding-android-arm-eabi@1.2.14':
     resolution: {integrity: sha512-aWR+XKH9+rW7m5fWq/5360J3mHycrx/o6xZM2DQFdJnTMdyP7/WzxPjhtLbVWdKo2y612/4U1bWqb3HQhiF7vg==}
@@ -4378,13 +4382,15 @@ snapshots:
 
   '@rian8337/osu-base@4.0.0-beta.102': {}
 
-  '@rian8337/osu-difficulty-calculator@4.0.0-beta.102':
-    dependencies:
-      '@rian8337/osu-base': 4.0.0-beta.102
+  '@rian8337/osu-base@4.0.0-beta.106': {}
 
-  '@rian8337/osu-rebalance-difficulty-calculator@4.0.0-beta.102':
+  '@rian8337/osu-difficulty-calculator@4.0.0-beta.106':
     dependencies:
-      '@rian8337/osu-base': 4.0.0-beta.102
+      '@rian8337/osu-base': 4.0.0-beta.106
+
+  '@rian8337/osu-rebalance-difficulty-calculator@4.0.0-beta.106':
+    dependencies:
+      '@rian8337/osu-base': 4.0.0-beta.106
 
   '@rolldown/binding-android-arm-eabi@1.2.14':
     optional: true

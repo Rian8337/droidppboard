@@ -1,12 +1,13 @@
 import { faCaretDown, faCaretUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { DroidHitWindow, ModPrecise, ModUtil, PreciseDroidHitWindow } from "@rian8337/osu-base";
+import { DroidHitWindow, ModPrecise, PreciseDroidHitWindow } from "@rian8337/osu-base";
 import type { PrototypePPEntry, ScorePrototypeState } from "app-structures";
 import { CountryFlag } from "../components/CountryFlag";
 import type { Column } from "../components/DataTable";
 import { getComparisonState, getScoreDifference } from "../leaderboard/difference";
 import { DifferenceText } from "../leaderboard/DifferenceText";
 import { formatMods } from "../utils/formatMods";
+import { loadMods } from "../utils/loadMods";
 import { formatPp } from "../utils/formatPp";
 import type { ScoreRow } from "./rankChanges";
 import styles from "./scoreColumns.module.css";
@@ -48,7 +49,7 @@ function getModsText(score: PrototypePPEntry): string {
  */
 export function getHitWindows(score: PrototypePPEntry): HitWindow {
     const { overallDifficulty } = score;
-    const hitWindow = ModUtil.deserializeMods(score.mods).has(ModPrecise)
+    const hitWindow = loadMods(score.mods).has(ModPrecise)
         ? new PreciseDroidHitWindow(overallDifficulty)
         : new DroidHitWindow(overallDifficulty);
 
