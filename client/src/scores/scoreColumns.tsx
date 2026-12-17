@@ -1,6 +1,6 @@
 import { faCaretDown, faCaretUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { DroidHitWindow, ModPrecise, PreciseDroidHitWindow } from "@rian8337/osu-base";
+import { HitWindowFactory, ModPrecise } from "@rian8337/osu-base";
 import type { PrototypePPEntry, ScorePrototypeState } from "app-structures";
 import { CountryFlag } from "../components/CountryFlag";
 import type { Column } from "../components/DataTable";
@@ -49,9 +49,10 @@ function getModsText(score: PrototypePPEntry): string {
  */
 export function getHitWindows(score: PrototypePPEntry): HitWindow {
     const { overallDifficulty } = score;
-    const hitWindow = loadMods(score.mods).has(ModPrecise)
-        ? new PreciseDroidHitWindow(overallDifficulty)
-        : new DroidHitWindow(overallDifficulty);
+    const hitWindow = HitWindowFactory.createDroid(
+        overallDifficulty,
+        loadMods(score.mods).has(ModPrecise),
+    );
 
     return { great: hitWindow.greatWindow, ok: hitWindow.okWindow, meh: hitWindow.mehWindow };
 }
