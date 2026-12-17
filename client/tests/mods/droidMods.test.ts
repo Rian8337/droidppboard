@@ -6,6 +6,7 @@ import {
     ModHalfTime,
     ModHidden,
     ModNightCore,
+    ModType,
 } from "@rian8337/osu-base";
 import {
     deselectMod,
@@ -37,7 +38,7 @@ describe("getSelectableDroidMods", () => {
         const groups = groupModsByCategory(getSelectableDroidMods());
         const last = groups[groups.length - 1];
 
-        expect(last.category).toBe("System");
+        expect(last.category).toBe(ModType.System);
         expect(last.mods.map((m) => m.acronym)).toEqual(["RV6"]);
     });
 
@@ -59,7 +60,7 @@ describe("getSelectableDroidMods", () => {
 
     it("offers Perfect and Sudden Death in Difficulty Increase, in the game client's order", () => {
         const groups = groupModsByCategory(getSelectableDroidMods());
-        const increase = groups.find((g) => g.category === "Difficulty Increase")!;
+        const increase = groups.find((g) => g.category === ModType.DifficultyIncrease)!;
 
         expect(increase.mods.map((m) => m.acronym)).toEqual([
             "DT",
@@ -111,9 +112,9 @@ describe("groupModsByCategory", () => {
         ]);
 
         expect(groups.map((g) => g.category)).toEqual([
-            "Difficulty Reduction",
-            "Difficulty Increase",
-            "Automation",
+            ModType.DifficultyReduction,
+            ModType.DifficultyIncrease,
+            ModType.Automation,
         ]);
         expect(groups[0].mods.map((m) => m.acronym)).toEqual(["EZ"]);
     });
@@ -121,7 +122,18 @@ describe("groupModsByCategory", () => {
     it("omits categories with no mods in the input", () => {
         const groups = groupModsByCategory([new ModEasy()]);
 
-        expect(groups).toEqual([{ category: "Difficulty Reduction", mods: [expect.anything()] }]);
+        expect(groups).toEqual([
+            { category: ModType.DifficultyReduction, mods: [expect.anything()] },
+        ]);
+    });
+
+    it("orders the categories as the game's mod menu does, whatever order the mods come in", () => {
+        const groups = groupModsByCategory([new ModAutopilot(), new ModEasy()]);
+
+        expect(groups.map((g) => g.category)).toEqual([
+            ModType.DifficultyReduction,
+            ModType.Automation,
+        ]);
     });
 
     it("places every mod from getSelectableDroidMods into exactly one group, same order", () => {

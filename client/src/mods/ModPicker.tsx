@@ -13,6 +13,7 @@ import {
     groupModsByCategory,
     hasModIcon,
     selectMod,
+    MOD_CATEGORY_LABELS,
 } from "./droidMods";
 import { matchesModSearch } from "./modSearch";
 import { useFavoriteMods } from "./useFavoriteMods";
@@ -381,7 +382,7 @@ export function ModPicker({ mods, onChange, hasSettings = true }: ModPickerProps
                                 {groups.map((group) => (
                                     <div key={group.category} className={styles.categoryGroup}>
                                         <div className={styles.categoryHeading}>
-                                            {group.category}
+                                            {MOD_CATEGORY_LABELS[group.category]}
                                         </div>
                                         {group.mods.map(renderModRow)}
                                     </div>
